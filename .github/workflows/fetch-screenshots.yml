@@ -5,29 +5,25 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/fetch-screenshots.yml"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  fetch:
+  shoot:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download screenshots
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install playwright chromium
         run: |
-          set -e
-          mkdir -p screenshots
-          curl -fsSL -o screenshots/shadcn.png "https://aka.doubaocdn.com/s/LoZ3a5seK1"
-          curl -fsSL -o screenshots/mui.png "https://aka.doubaocdn.com/s/SfCFixH0dZ"
-          curl -fsSL -o screenshots/reactbits.png "https://aka.doubaocdn.com/s/sHBroQtKMh"
-          curl -fsSL -o screenshots/daisyui.png "https://aka.doubaocdn.com/s/Zb4vkRfG1Q"
-          curl -fsSL -o screenshots/chakra.png "https://aka.doubaocdn.com/s/NyddSXnzli"
-          curl -fsSL -o screenshots/heroui.png "https://aka.doubaocdn.com/s/e86lQZErla"
-          curl -fsSL -o screenshots/lucide.png "https://aka.doubaocdn.com/s/mUsXUP4iPu"
-          curl -fsSL -o screenshots/aceternity.png "https://aka.doubaocdn.com/s/7kgkTgN6Hu"
-          ls -l screenshots
-          file screenshots/*.png
+          npm i playwright@1 --no-save
+          npx playwright install chromium --with-deps
+      - name: Capture screenshots
+        run: node scripts/shoot.mjs
       - name: Commit screenshots
         run: |
           git config user.name "github-actions[bot]"
