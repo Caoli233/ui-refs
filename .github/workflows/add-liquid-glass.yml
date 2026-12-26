@@ -20,16 +20,23 @@ jobs:
           node-version: 20
       - name: Download LiquidGlassKit assets
         run: |
-          set -e
           mkdir -p screenshots/liquid-glass
-          curl -fsSL --max-time 120 -o screenshots/liquid-glass/lgkit-view.jpg "https://github.com/user-attachments/assets/a08f6427-def6-4ed6-802f-8d697608f09b"
-          curl -fsSL --max-time 120 -o screenshots/liquid-glass/lgkit-lens.gif "https://github.com/user-attachments/assets/60423c8a-a6c7-469e-acda-65e8debbdc8d"
-          curl -fsSL --max-time 120 -o screenshots/liquid-glass/lgkit-switch.gif "https://github.com/user-attachments/assets/2bc4cede-d808-416e-a0a3-fabb15d90f18"
-          curl -fsSL --max-time 120 -o screenshots/liquid-glass/lgkit-slider.gif "https://github.com/user-attachments/assets/abfb38eb-9df1-4ed1-bcff-590b9e42c975"
+          fetch() {
+            for i in 1 2 3 4 5; do
+              curl -fsSL --max-time 120 --retry 3 --retry-delay 3 --retry-all-errors -o "$1" "$2" && return 0
+              echo "retry $i failed for $2"; sleep 5
+            done
+            return 1
+          }
+          fetch screenshots/liquid-glass/lgkit-view.jpg "https://github.com/user-attachments/assets/a08f6427-def6-4ed6-802f-8d697608f09b"
+          fetch screenshots/liquid-glass/lgkit-lens.gif "https://github.com/user-attachments/assets/60423c8a-a6c7-469e-acda-65e8debbdc8d"
+          fetch screenshots/liquid-glass/lgkit-switch.gif "https://github.com/user-attachments/assets/2bc4cede-d808-416e-a0a3-fabb15d90f18"
+          fetch screenshots/liquid-glass/lgkit-slider.gif "https://github.com/user-attachments/assets/abfb38eb-9df1-4ed1-bcff-590b9e42c975"
+          ls -l screenshots/liquid-glass
       - name: Convert GIF frames to PNG
         run: |
           pip install --quiet pillow
-          python3 - <<'PY'
+          cat > /tmp/gif2png.py <<'PY'
           from PIL import Image
           import glob, os
           for p in glob.glob("screenshots/liquid-glass/*.gif"):
@@ -38,7 +45,9 @@ jobs:
               im.seek(min(n - 1, int(n * 0.6)))
               im.convert("RGB").save(p[:-4] + ".png")
               os.remove(p)
+              print("converted", p)
           PY
+          python3 /tmp/gif2png.py
       - name: Screenshot rdev demo
         run: |
           npm i playwright@1 --no-save
