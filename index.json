@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-26",
+  "repo": "https://github.com/Caoli233/ui-refs",
+  "raw_base": "https://raw.githubusercontent.com/Caoli233/ui-refs/main/screenshots/",
+  "items": [
+    { "name": "shadcn", "file": "screenshots/shadcn.png", "project": "shadcn/ui", "repo_url": "https://github.com/shadcn-ui/ui", "site": "https://ui.shadcn.com", "stars": 132000, "stars_note": "站点徽章显示 132k", "style": "黑白极简、组件预览墙、设计系统" },
+    { "name": "mui", "file": "screenshots/mui.png", "project": "Material UI", "repo_url": "https://github.com/mui/material-ui", "site": "https://mui.com/material-ui/", "stars": 99582, "style": "Material Design、蓝白、后台组件最全" },
+    { "name": "reactbits", "file": "screenshots/reactbits.png", "project": "React Bits", "repo_url": "https://github.com/DavidHDev/react-bits", "site": "https://reactbits.dev", "stars": 55099, "style": "深色、动态粒子波纹、240 个动效组件" },
+    { "name": "daisyui", "file": "screenshots/daisyui.png", "project": "daisyUI", "repo_url": "https://github.com/saadeghi/daisyui", "site": "https://daisyui.com", "stars": 43273, "style": "Tailwind、纯 CSS、白底黑字" },
+    { "name": "chakra", "file": "screenshots/chakra.png", "project": "Chakra UI", "repo_url": "https://github.com/chakra-ui/chakra-ui", "site": "https://www.chakra-ui.com", "stars": 40837, "style": "墨绿主色、闪电标志、可访问性" },
+    { "name": "heroui", "file": "screenshots/heroui.png", "project": "HeroUI", "repo_url": "https://github.com/heroui-inc/heroui", "site": "https://www.heroui.com", "stars": 31500, "stars_note": "站点徽章显示 31.5k", "style": "大字标题、现代、高级动效组件" },
+    { "name": "lucide", "file": "screenshots/lucide.png", "project": "Lucide", "repo_url": "https://github.com/lucide-icons/lucide", "site": "https://lucide.dev", "stars": 26766, "style": "2212 个统一风格矢量图标" },
+    { "name": "aceternity", "file": "screenshots/aceternity.png", "project": "Aceternity UI", "repo_url": "https://github.com/aceternity-ui", "site": "https://ui.aceternity.com", "stars": null, "style": "蓝白、落地页组件与微交互" }
+  ]
+}
