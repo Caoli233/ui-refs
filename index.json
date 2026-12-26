@@ -14,7 +14,7 @@
   ],
   "liquid_glass": [
     { "name": "lgkit-view", "file": "screenshots/liquid-glass/lgkit-view.jpg", "project": "LiquidGlassKit", "repo_url": "https://github.com/DnV1eX/LiquidGlassKit", "stars": 499, "desc": "iOS 13–18 原生 Swift 液态玻璃，Metal 着色器" },
-    { "name": "lgkit-lens", "file": "screenshots/liquid-glass/lgkit-lens.png", "project": "LiquidGlassKit", "repo_url": "https://github.com/DnV1eX/LiquidGlassKit", "stars": 499, "desc": "Tab Bar 透镜效果（GGIF 抽帧）" },
+    { "name": "lgkit-lens", "file": "screenshots/liquid-glass/lgkit-lens.png", "project": "LiquidGlassKit", "repo_url": "https://github.com/DnV1eX/LiquidGlassKit", "stars": 499, "desc": "Tab Bar 透镜效果（GIF 抽帧）" },
     { "name": "lgkit-switch", "file": "screenshots/liquid-glass/lgkit-switch.png", "project": "LiquidGlassKit", "repo_url": "https://github.com/DnV1eX/LiquidGlassKit", "stars": 499, "desc": "LiquidGlassSwitch 对比 iOS 26 UISwitch" },
     { "name": "lgkit-slider", "file": "screenshots/liquid-glass/lgkit-slider.png", "project": "LiquidGlassKit", "repo_url": "https://github.com/DnV1eX/LiquidGlassKit", "stars": 499, "desc": "LiquidGlassSlider 对比 iOS 26 UISlider" },
     { "name": "lg-react", "file": "screenshots/liquid-glass/lg-react.png", "project": "rdev/liquid-glass-react", "repo_url": "https://github.com/rdev/liquid-glass-react", "site": "https://liquid-glass.maxrovensky.com", "stars": 7024, "desc": "Apple 液态玻璃效果 React 实现（官网 demo）" }
