@@ -1,0 +1,52 @@
+name: add-liquid-glass
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/add-liquid-glass.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Download LiquidGlassKit assets
+        run: |
+          set -e
+          mkdir -p screenshots/liquid-glass
+          curl -fsSL --max-time 120 -o screenshots/liquid-glass/lgkit-view.jpg "https://github.com/user-attachments/assets/a08f6427-def6-4ed6-802f-8d697608f09b"
+          curl -fsSL --max-time 120 -o screenshots/liquid-glass/lgkit-lens.gif "https://github.com/user-attachments/assets/60423c8a-a6c7-469e-acda-65e8debbdc8d"
+          curl -fsSL --max-time 120 -o screenshots/liquid-glass/lgkit-switch.gif "https://github.com/user-attachments/assets/2bc4cede-d808-416e-a0a3-fabb15d90f18"
+          curl -fsSL --max-time 120 -o screenshots/liquid-glass/lgkit-slider.gif "https://github.com/user-attachments/assets/abfb38eb-9df1-4ed1-bcff-590b9e42c975"
+      - name: Convert GIF frames to PNG
+        run: |
+          pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image
+          import glob, os
+          for p in glob.glob("screenshots/liquid-glass/*.gif"):
+              im = Image.open(p)
+              n = getattr(im, "n_frames", 1)
+              im.seek(min(n - 1, int(n * 0.6)))
+              im.convert("RGB").save(p[:-4] + ".png")
+              os.remove(p)
+          PY
+      - name: Screenshot rdev demo
+        run: |
+          npm i playwright@1 --no-save
+          npx playwright install chromium --with-deps
+          node scripts/shoot-liquid-glass.mjs
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add screenshots/liquid-glass
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "Add liquid glass reference screenshots"; git push; fi
