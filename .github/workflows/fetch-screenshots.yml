@@ -1,0 +1,36 @@
+name: fetch-ui-refs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/fetch-screenshots.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download screenshots
+        run: |
+          set -e
+          mkdir -p screenshots
+          curl -fsSL -o screenshots/shadcn.png "https://aka.doubaocdn.com/s/LoZ3a5seK1"
+          curl -fsSL -o screenshots/mui.png "https://aka.doubaocdn.com/s/SfCFixH0dZ"
+          curl -fsSL -o screenshots/reactbits.png "https://aka.doubaocdn.com/s/sHBroQtKMh"
+          curl -fsSL -o screenshots/daisyui.png "https://aka.doubaocdn.com/s/Zb4vkRfG1Q"
+          curl -fsSL -o screenshots/chakra.png "https://aka.doubaocdn.com/s/NyddSXnzli"
+          curl -fsSL -o screenshots/heroui.png "https://aka.doubaocdn.com/s/e86lQZErla"
+          curl -fsSL -o screenshots/lucide.png "https://aka.doubaocdn.com/s/mUsXUP4iPu"
+          curl -fsSL -o screenshots/aceternity.png "https://aka.doubaocdn.com/s/7kgkTgN6Hu"
+          ls -l screenshots
+          file screenshots/*.png
+      - name: Commit screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add screenshots
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "Add UI reference screenshots"; git push; fi
