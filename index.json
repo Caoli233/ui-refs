@@ -11,5 +11,12 @@
     { "name": "heroui", "file": "screenshots/heroui.png", "project": "HeroUI", "repo_url": "https://github.com/heroui-inc/heroui", "site": "https://www.heroui.com", "stars": 31500, "stars_note": "站点徽章显示 31.5k", "style": "大字标题、现代、高级动效组件" },
     { "name": "lucide", "file": "screenshots/lucide.png", "project": "Lucide", "repo_url": "https://github.com/lucide-icons/lucide", "site": "https://lucide.dev", "stars": 26766, "style": "2212 个统一风格矢量图标" },
     { "name": "aceternity", "file": "screenshots/aceternity.png", "project": "Aceternity UI", "repo_url": "https://github.com/aceternity-ui", "site": "https://ui.aceternity.com", "stars": null, "style": "蓝白、落地页组件与微交互" }
+  ],
+  "liquid_glass": [
+    { "name": "lgkit-view", "file": "screenshots/liquid-glass/lgkit-view.jpg", "project": "LiquidGlassKit", "repo_url": "https://github.com/DnV1eX/LiquidGlassKit", "stars": 499, "desc": "iOS 13–18 原生 Swift 液态玻璃，Metal 着色器" },
+    { "name": "lgkit-lens", "file": "screenshots/liquid-glass/lgkit-lens.png", "project": "LiquidGlassKit", "repo_url": "https://github.com/DnV1eX/LiquidGlassKit", "stars": 499, "desc": "Tab Bar 透镜效果（GGIF 抽帧）" },
+    { "name": "lgkit-switch", "file": "screenshots/liquid-glass/lgkit-switch.png", "project": "LiquidGlassKit", "repo_url": "https://github.com/DnV1eX/LiquidGlassKit", "stars": 499, "desc": "LiquidGlassSwitch 对比 iOS 26 UISwitch" },
+    { "name": "lgkit-slider", "file": "screenshots/liquid-glass/lgkit-slider.png", "project": "LiquidGlassKit", "repo_url": "https://github.com/DnV1eX/LiquidGlassKit", "stars": 499, "desc": "LiquidGlassSlider 对比 iOS 26 UISlider" },
+    { "name": "lg-react", "file": "screenshots/liquid-glass/lg-react.png", "project": "rdev/liquid-glass-react", "repo_url": "https://github.com/rdev/liquid-glass-react", "site": "https://liquid-glass.maxrovensky.com", "stars": 7024, "desc": "Apple 液态玻璃效果 React 实现（官网 demo）" }
   ]
 }
